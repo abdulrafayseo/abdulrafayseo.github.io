@@ -65,83 +65,55 @@
     /* =========================================================
        LOGO
 
-       A mark plus a wordmark, not a line of bold text. The mark is
-       the same orange square with AR that the favicon and the share
-       card already use, so the tab, the link preview and the header
-       are recognisably one thing.
+       One word, one typeface, two voices: Abdul in Fraunces italic
+       against Rafay in its bold, closed by an orange full stop.
 
-       The two weights in the wordmark are what make it read as
-       drawn rather than typed: "Abdul" at 300 against "Rafay" at
-       800. Set solid, with no space between the words - the weight
-       change is the separator, which is why the missing space looks
-       deliberate here and looked like a typo before.
+       The full stop is not decoration. It is the only orange left
+       in the lockup now that the AR badge is gone, and it says the
+       same thing the site says - a sentence that finishes, a claim
+       that lands.
 
-       The words stay two spans of one link with no space between
-       them, so the link's accessible name is "AbdulRafay", exactly
-       what is on screen. An aria-label reading "Abdul Rafay" would
-       be kinder to read aloud and would break voice control, which
-       matches what a person says against the visible text.
+       Set as live text rather than outlines. Fraunces is OFL, so
+       there is nothing to license and nothing to hide: the logo
+       stays selectable, scales to any size and costs no extra
+       request beyond the font the page already fetches.
        ========================================================= */
     .logo {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
       min-height: 44px;
       color: #ffffff;
       text-decoration: none;
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      font-size: 23px;
+      line-height: 1;
+      white-space: nowrap;
     }
 
-    .logo-mark-svg {
-      flex: none;
-      width: 34px;
-      height: 34px;
-      transition: transform 0.2s ease;
+    /* opsz 144 is Fraunces at its display end, where the thin strokes go
+       thinner and the serifs sharpen. WONK 1 turns on the cocked f and y
+       that give the face its character; at 0 it is a well-behaved serif
+       and the logo stops being a logo. */
+    /* The trailing space is real, not optical slack. An italic l leans into
+       whatever follows it, and set flush against a bold R the two touch and
+       read as one letter. In em, so it holds at every size the lockup is
+       used at. */
+    .logo-first {
+      font-style: italic;
+      font-weight: 400;
+      font-variation-settings: 'opsz' 144, 'wght' 400, 'WONK' 1;
+      margin-right: 0.07em;
     }
 
-    /* Sized by height only. The wordmark is one fixed drawing, so its width
-       follows from its height and must not be constrained, or the letters
-       squash. display:block kills the inline baseline gap underneath. */
-    .logo-word-svg {
-      display: block;
-      height: 16px;
-      width: auto;
-      color: #ffffff;
+    .logo-last {
+      font-weight: 700;
+      font-variation-settings: 'opsz' 144, 'wght' 700, 'WONK' 1;
     }
 
-    .logo-word { display: block; }
-
-    .logo:hover .logo-mark-svg,
-    .footer-logo:hover .logo-mark-svg { transform: rotate(-6deg); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .logo-mark-svg { transition: none; }
-      .logo:hover .logo-mark-svg,
-      .footer-logo:hover .logo-mark-svg { transform: none; }
-    }
-
-    /* On a phone the header holds the logo, the Get in touch pill and the menu
-       button, and at 375 the wordmark leaves them touching with no gap at all.
-       The mark carries the identity on its own there - it is the favicon, so it
-       is already what a phone user sees in their tab.
-
-       Hidden the sr-only way and not with display:none: the mark is
-       aria-hidden, so dropping the words from the tree as well would leave the
-       link to the home page with no accessible name at all. The footer has the
-       room and keeps the full lockup. */
-    @media (max-width: 560px) {
-      .logo .logo-word {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-      }
-
-      .logo { gap: 0; }
-      .logo .logo-mark-svg { width: 38px; height: 38px; }
+    .logo-dot {
+      color: #ff5500;
+      font-weight: 900;
+      font-variation-settings: 'opsz' 144, 'wght' 900, 'WONK' 1;
     }
 
     nav {
@@ -995,16 +967,15 @@
     .footer-logo {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
       min-height: 44px;
+      margin-bottom: 12px;
       color: #ffffff;
       text-decoration: none;
-      margin-bottom: 12px;
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      font-size: 32px;
+      line-height: 1;
+      white-space: nowrap;
     }
-
-    .footer-logo .logo-mark-svg { width: 44px; height: 44px; }
-
-    .footer-logo .logo-word-svg { height: 21px; }
 
     .footer-tagline {
       font-size: 15px;
