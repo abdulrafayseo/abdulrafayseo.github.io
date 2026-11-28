@@ -91,44 +91,32 @@
       text-decoration: none;
     }
 
-    .logo-mark {
-      display: grid;
-      place-items: center;
+    .logo-mark-svg {
       flex: none;
       width: 34px;
       height: 34px;
-      border-radius: 9px;
-      background: #ff5500;
+      transition: transform 0.2s ease;
+    }
+
+    /* Sized by height only. The wordmark is one fixed drawing, so its width
+       follows from its height and must not be constrained, or the letters
+       squash. display:block kills the inline baseline gap underneath. */
+    .logo-word-svg {
+      display: block;
+      height: 16px;
+      width: auto;
       color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .logo-word {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 1;
-    }
+    .logo-word { display: block; }
 
-    /* The lighter half of the wordmark. 300 is loaded by the font link
-       in base.html; without it the browser synthesises a thin face and
-       the contrast between the two halves collapses. */
-    .logo-thin { font-weight: 300; }
-
-    .logo:hover .logo-mark,
-    .footer-logo:hover .logo-mark {
-      background: #ff6a1f;
-      transform: rotate(-6deg);
-    }
+    .logo:hover .logo-mark-svg,
+    .footer-logo:hover .logo-mark-svg { transform: rotate(-6deg); }
 
     @media (prefers-reduced-motion: reduce) {
-      .logo-mark { transition: none; }
-      .logo:hover .logo-mark,
-      .footer-logo:hover .logo-mark { transform: none; }
+      .logo-mark-svg { transition: none; }
+      .logo:hover .logo-mark-svg,
+      .footer-logo:hover .logo-mark-svg { transform: none; }
     }
 
     /* On a phone the header holds the logo, the Get in touch pill and the menu
@@ -153,7 +141,7 @@
       }
 
       .logo { gap: 0; }
-      .logo .logo-mark { width: 38px; height: 38px; font-size: 15px; }
+      .logo .logo-mark-svg { width: 38px; height: 38px; }
     }
 
     nav {
@@ -1014,17 +1002,9 @@
       margin-bottom: 12px;
     }
 
-    .footer-logo .logo-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      font-size: 18px;
-    }
+    .footer-logo .logo-mark-svg { width: 44px; height: 44px; }
 
-    .footer-logo .logo-word {
-      font-size: 28px;
-      letter-spacing: -1px;
-    }
+    .footer-logo .logo-word-svg { height: 21px; }
 
     .footer-tagline {
       font-size: 15px;
